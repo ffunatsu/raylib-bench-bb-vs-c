@@ -2,7 +2,7 @@
 
 Currently, with babashka ffi:
 
-- Clojure is almost fast enough as C/C++ (or slightly slower)
+- Clojure is as almost fast enough as C/C++ (or slightly slower)
 - Babashka is 6x slower than Clojure
 
 ## C

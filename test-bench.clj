@@ -70,7 +70,7 @@
 
 (draw-loop)
 
-(CloseWindow)
+;(CloseWindow)
 
 
 ;(.close arena)

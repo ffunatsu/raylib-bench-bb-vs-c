@@ -1,7 +1,7 @@
 (require '[babashka.ffi :as ffi])
 
 ;; --- libtcc JIT helper ---
-(def tcc (ffi/load-system-library "libtcc"))
+(def tcc (ffi/load-system-library "tcc"))
 (def tcc-new             (ffi/cfn tcc "tcc_new"             [] :pointer))
 (def tcc-set-output-type (ffi/cfn tcc "tcc_set_output_type" [:pointer :int] :int))
 (def tcc-add-lib-path    (ffi/cfn tcc "tcc_add_library_path" [:pointer :string] :int))

@@ -1,9 +1,15 @@
-; Usage: bb test-bench.clj
+; Usage:
+;     bb test-bench.clj
+;        or
+;     clj -M:run test-bench.clj
+;        (clj is faster)
 
 (require '[babashka.ffi :as ffi :refer [defcfn]])
 
-(require '[babashka.nrepl.server :as nrepl])
-(nrepl/start-server! {:port 1234})
+(if (System/getProperty "babashka.version")
+  ((requiring-resolve 'babashka.nrepl.server/start-server!) {:port 1234})
+  ((requiring-resolve 'nrepl.server/start-server) :port 1234))
+
 ; NOTE: nrepl server (1234) is for updating loop function
 
 (defn pr [& args]
@@ -49,7 +55,8 @@
 
 ; NOTE: In order to update this, use 1234 nREPL
 ;(def n 1000)
-(def n 50000)
+;; (def n 50000)
+(def n 300000)
 (def s (str "Benchmark" " n = " n))
 
 ; NOTE: In order to update this, use 1234 nREPL

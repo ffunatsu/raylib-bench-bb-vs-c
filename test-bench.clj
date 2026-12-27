@@ -38,6 +38,7 @@
 (def ClearBackground (ffi/cfn raylib "ClearBackground" [color] :void))
 
 ;(def arena (ffi/confined-arena))
+;(def arena (ffi/auto-arena))
 
 ;(def RAYWHITE {:r 245 :g 245 :b 245 :a 255})
 ;(def WHITE {:r 255 :g 255 :b 255 :a 255})
@@ -58,6 +59,7 @@
 ;; (def n 50000)
 (def n 300000)
 (def s (str "Benchmark" " n = " n))
+;; (def s (ffi/string->ptr arena (str "Benchmark" " n = " n)))
 
 ; NOTE: In order to update this, use 1234 nREPL
 (defn draw []

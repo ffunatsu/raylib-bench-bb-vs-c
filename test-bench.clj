@@ -2,6 +2,7 @@
 ;     bb test-bench.clj
 ;        or
 ;     clj -M:run test-bench.clj
+;     clj -M:run:mac test-bench.clj # macOS
 ;        (clj is faster)
 
 (require '[babashka.ffi :as ffi :refer [defcfn]])

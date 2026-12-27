@@ -1,2 +1,6 @@
 *.exe
+*.a
+*.dll
+*.lib
+*.h
 /refs/*

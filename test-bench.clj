@@ -15,7 +15,8 @@
 
 (def raylib (ffi/load-system-library "raylib"))
 
-(def color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]])
+;(def color [:struct [[:r :uint8] [:g :uint8] [:b :uint8] [:a :uint8]]])
+(def color :uint32)
 
 (def InitWindow (ffi/cfn raylib "InitWindow" [:int :int :string] :void))
 (def SetTargetFPS (ffi/cfn raylib "SetTargetFPS" [:int] :void))
@@ -32,18 +33,23 @@
 
 ;(def arena (ffi/confined-arena))
 
-(def RAYWHITE {:r 245 :g 245 :b 245 :a 255})
-(def WHITE {:r 255 :g 255 :b 255 :a 255})
-(def LIGHTGRAY {:r 200 :g 200 :b 200 :a 255})
-(def MAGENTA {:r 255 :g 0 :b 255 :a 255})
-(def BLACK {:r 0 :g 0 :b 0 :a 255})
+;(def RAYWHITE {:r 245 :g 245 :b 245 :a 255})
+;(def WHITE {:r 255 :g 255 :b 255 :a 255})
+;(def LIGHTGRAY {:r 200 :g 200 :b 200 :a 255})
+;(def MAGENTA {:r 255 :g 0 :b 255 :a 255})
+;(def BLACK {:r 0 :g 0 :b 0 :a 255})
+(def RAYWHITE 0xFFF5F5F5)
+(def WHITE 0xFFFFFFFF)
+(def LIGHTGRAY 0xFFC8C8C8)
+(def MAGENTA 0xFFFF00FF)
+(def BLACK 0xFF000000)
 
 (InitWindow 1280 720 "benchmark")
 (SetTargetFPS 60)
 
 ; NOTE: In order to update this, use 1234 nREPL
 ;(def n 1000)
-(def n 10000)
+(def n 50000)
 (def s (str "Benchmark" " n = " n))
 
 ; NOTE: In order to update this, use 1234 nREPL

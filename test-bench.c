@@ -2,6 +2,7 @@
 #include "raylib.h"
 
 // compile (example): gcc test-bench.c -O3 -lraylib -L. -o test-bench
+//    (on macOS, for example): brew install raylib; gcc test-bench.c -O3 -lraylib -L/opt/homebrew/lib -I/opt/homebrew/include -o test-bench
 
 int main(){
     InitWindow(1280, 720, "benchmark");
